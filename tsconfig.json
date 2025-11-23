@@ -5,19 +5,17 @@
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
-    "module": "es2020",
+    "module": "ES2020",
     "moduleResolution": "node",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
+    "strict": true,
     "noImplicitAny": true,
-    "suppressImplicitAnyIndexErrors": true,
-    "target": "es2015",
-    "typeRoots": [
-      "node_modules/@types"
-    ],
+    "skipLibCheck": true,
+    "target": "ES2020",
     "lib": [
-      "es2018",
+      "ES2020",
       "dom"
     ],
     "baseUrl": "./",
@@ -31,8 +29,7 @@
     }
   },
   "angularCompilerOptions": {
-    "fullTemplateTypeCheck": true,
-    "strictInjectionParameters": true,
-    "preserveWhitespaces": true
+    "strictTemplates": true,
+    "strictInjectionParameters": true
   }
 }

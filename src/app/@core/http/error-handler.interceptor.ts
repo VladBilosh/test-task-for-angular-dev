@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpErrorResponse } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { environment } from '@env/environment';
@@ -20,11 +20,19 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
   }
 
   // Customize the default error handler here if needed
-  private errorHandler(response: HttpEvent<any>): Observable<HttpEvent<any>> {
-    if (!environment.production) {
-      // Do something with the error
-      log.error('Request error', response);
+  private errorHandler(error: HttpErrorResponse): Observable<HttpEvent<any>> {
+    if (error.status === 404) {
+      log.error('404 - Resource not found', error);
+      // Handle 404 error - you can show a user-friendly message or redirect
+      if (!environment.production) {
+        console.error('404 Error:', error.url);
+      }
+    } else {
+      if (!environment.production) {
+        // Do something with the error
+        log.error('Request error', error);
+      }
     }
-    throw response;
+    return throwError(() => error);
   }
 }

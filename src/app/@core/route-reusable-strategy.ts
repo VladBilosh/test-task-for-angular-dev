@@ -27,7 +27,12 @@ export class RouteReusableStrategy extends RouteReuseStrategy {
     // same component, because the latter can have different RouteConfigs.
     return (
       future.routeConfig === curr.routeConfig ||
-      Boolean(future.routeConfig?.component && future.routeConfig?.component === curr.routeConfig?.component)
+      Boolean(
+        future.routeConfig &&
+        future.routeConfig.component &&
+        curr.routeConfig &&
+        future.routeConfig.component === curr.routeConfig.component
+      )
     );
   }
 }

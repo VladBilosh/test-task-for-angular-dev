@@ -22,7 +22,6 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "aot": true,
             "assets": [
               "src/favicon.ico",
               "src/apple-touch-icon.png",
@@ -90,48 +89,39 @@
           }
         },
         "test": {
-          "builder": "@angular-builders/jest:run",
+          "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "watch": true
+            "polyfills": "src/test.ts",
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/apple-touch-icon.png",
+              "src/assets"
+            ],
+            "styles": ["src/main.scss"],
+            "scripts": [],
+            "karmaConfig": "karma.conf.js"
           },
           "configurations": {
             "ci": {
+              "progress": false,
               "watch": false,
-              "ci": true,
-              "coverage": true,
-              "silent": true
+              "browsers": ["ChromeHeadless"]
             }
           }
         },
         "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
+          "builder": "@angular-eslint/builder:lint",
           "options": {
-            "tsConfig": [
-              "tsconfig.app.json",
-              "tsconfig.spec.json",
-              "e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
             ]
-          }
-        },
-        "e2e": {
-          "builder": "@angular-devkit/build-angular:protractor",
-          "options": {
-            "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "ng-x-rocket:serve"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "ng-x-rocket:serve:production"
-            }
           }
         }
       }
     }
   },
-  "defaultProject": "ng-x-rocket",
   "cli": {
     "analytics": false
   }

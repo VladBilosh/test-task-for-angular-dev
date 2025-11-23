@@ -9,13 +9,14 @@ export type ConfigureFn = (testBed: typeof TestBed) => void;
 
 export const configureTests = (configure: ConfigureFn, compilerOptions: CompilerOptions = {}) => {
   const compilerConfig: CompilerOptions = {
-    preserveWhitespaces: false,
     ...compilerOptions,
   };
 
-  const configuredTestBed = TestBed.configureCompiler(compilerConfig);
+  const configuredTestBed = TestBed.configureTestingModule({
+    ...compilerConfig,
+  } as any);
 
-  configure(configuredTestBed);
+  configure(configuredTestBed as any);
 
   return configuredTestBed.compileComponents().then(() => configuredTestBed);
 };

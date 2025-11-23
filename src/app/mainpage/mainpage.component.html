@@ -1,0 +1,133 @@
+<div class="mainpage">
+  <div class="mainpage__container">
+    <!-- Hero Section -->
+    <section class="mainpage__hero">
+      <div class="mainpage__hero-content">
+        <div class="mainpage__hero-text">
+          <h1 class="mainpage__hero-title">{{ currentSlide.title }}</h1>
+          <p class="mainpage__hero-description">{{ 'Welcome,' | translate | username }}. {{ currentSlide.description }}</p>
+        </div>
+        <div
+          class="mainpage__hero-image"
+          (mouseenter)="stopCarouselAutoPlay()"
+          (mouseleave)="startCarouselAutoPlay()"
+        >
+          <img [src]="currentSlide.image" [alt]="currentSlide.title" class="mainpage__hero-img">
+          <button class="mainpage__carousel-btn mainpage__carousel-btn--prev" (click)="previousSlide()" aria-label="Previous slide">
+            ‹
+          </button>
+          <button class="mainpage__carousel-btn mainpage__carousel-btn--next" (click)="nextSlide()" aria-label="Next slide">
+            ›
+          </button>
+        </div>
+      </div>
+      <div class="mainpage__carousel-indicators">
+        <span
+          *ngFor="let slide of carouselSlides; let i = index"
+          class="mainpage__indicator"
+          [class.mainpage__indicator--active]="i === currentSlideIndex"
+          (click)="goToSlide(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+        ></span>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="mainpage__services">
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">💻</div>
+        <h3 class="mainpage__service-title">Web Development</h3>
+        <p class="mainpage__service-description">Modern web applications using Angular, React, and Vue.js</p>
+      </div>
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">📱</div>
+        <h3 class="mainpage__service-title">Mobile Apps</h3>
+        <p class="mainpage__service-description">iOS and Android native and cross-platform solutions</p>
+      </div>
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">☁️</div>
+        <h3 class="mainpage__service-title">Cloud Services</h3>
+        <p class="mainpage__service-description">AWS, Azure, and Google Cloud infrastructure</p>
+      </div>
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">🔒</div>
+        <h3 class="mainpage__service-title">Cybersecurity</h3>
+        <p class="mainpage__service-description">Protection and security consulting services</p>
+      </div>
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">🤖</div>
+        <h3 class="mainpage__service-title">AI & ML</h3>
+        <p class="mainpage__service-description">Artificial Intelligence and Machine Learning solutions</p>
+      </div>
+      <div class="mainpage__service-box">
+        <div class="mainpage__service-icon">📊</div>
+        <h3 class="mainpage__service-title">Data Analytics</h3>
+        <p class="mainpage__service-description">Big Data processing and business intelligence</p>
+      </div>
+    </section>
+
+    <!-- IT Information Section -->
+    <section class="mainpage__it-info">
+      <h2 class="mainpage__it-info-title">About IT Industry</h2>
+      <div class="mainpage__it-info-content">
+        <div class="mainpage__it-info-text">
+          <p class="mainpage__it-info-paragraph">
+            The Information Technology (IT) industry is one of the fastest-growing sectors globally, driving innovation and digital transformation across all industries. From software development to cloud computing, IT professionals are shaping the future of business and society.
+          </p>
+          <p class="mainpage__it-info-paragraph">
+            Modern IT encompasses various domains including web development, mobile applications, artificial intelligence, cybersecurity, data science, and cloud infrastructure. Companies rely on IT solutions to improve efficiency, enhance customer experiences, and gain competitive advantages.
+          </p>
+          <p class="mainpage__it-info-paragraph">
+            The demand for skilled IT professionals continues to rise, with opportunities in software engineering, DevOps, data analysis, cybersecurity, and emerging technologies like blockchain and IoT.
+          </p>
+        </div>
+        <div class="mainpage__it-info-images">
+          <div class="mainpage__it-info-image">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop" alt="Coding" class="mainpage__it-img">
+            <span class="mainpage__it-image-caption">Software Development</span>
+          </div>
+          <div class="mainpage__it-info-image">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop" alt="Technology" class="mainpage__it-img">
+            <span class="mainpage__it-image-caption">Digital Innovation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Twitter Feed Section -->
+    <section class="mainpage__twitter">
+      <h2 class="mainpage__twitter-title">Latest IT News</h2>
+      <div class="mainpage__twitter-feed">
+        <div class="mainpage__twitter-item">
+          <div class="mainpage__twitter-avatar">🚀</div>
+          <div class="mainpage__twitter-content">
+            <div class="mainpage__twitter-header">
+              <span class="mainpage__twitter-name">IT News</span>
+              <span class="mainpage__twitter-handle">@itnews</span>
+              <span class="mainpage__twitter-time">2h</span>
+            </div>
+            <p class="mainpage__twitter-text">Angular 18 introduces new features for improved performance and developer experience. The latest version focuses on server-side rendering and hydration improvements.</p>
+          </div>
+        </div>
+        <div class="mainpage__twitter-item">
+          <div class="mainpage__twitter-avatar">💡</div>
+          <div class="mainpage__twitter-content">
+            <div class="mainpage__twitter-header">
+              <span class="mainpage__twitter-name">Tech Trends</span>
+              <span class="mainpage__twitter-handle">@techtrends</span>
+              <span class="mainpage__twitter-time">5h</span>
+            </div>
+            <p class="mainpage__twitter-text">AI and Machine Learning continue to revolutionize software development, with new tools helping developers write code faster and more efficiently.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Data JSON Section -->
+    <section class="mainpage__weather-json" *ngIf="weatherData">
+      <div class="mainpage__weather-json-container">
+        <pre class="mainpage__weather-json-code">{{ getWeatherJson() }}</pre>
+      </div>
+    </section>
+  </div>
+</div>

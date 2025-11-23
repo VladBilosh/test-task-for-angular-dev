@@ -1,0 +1,405 @@
+// BEM Methodology: Block Element Modifier
+.mainpage {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 2rem 0;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  // Hero Section
+  &__hero {
+    margin-bottom: 3rem;
+  }
+
+  &__hero-content {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  &__hero-text {
+    flex: 1;
+  }
+
+  &__hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 1rem 0;
+  }
+
+  &__hero-description {
+    font-size: 1rem;
+    color: #666666;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &__hero-image {
+    flex: 1;
+    min-height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+
+  &__hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  &__carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: #333333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      background-color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    &--prev {
+      left: 1rem;
+    }
+
+    &--next {
+      right: 1rem;
+    }
+  }
+
+  &__carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  &__indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    border: 2px solid #c0c0c0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #d0d0d0;
+      transform: scale(1.2);
+    }
+
+    &--active {
+      background-color: #4a90e2;
+      border-color: #4a90e2;
+      transform: scale(1.3);
+    }
+  }
+
+  // Services Section
+  &__services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  &__service-box {
+    aspect-ratio: 1;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  &__service-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333333;
+    margin: 0 0 0.5rem 0;
+  }
+
+  &__service-description {
+    font-size: 0.875rem;
+    color: #666666;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  // IT Information Section
+  &__it-info {
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+  }
+
+  &__it-info-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 2rem 0;
+    text-align: center;
+  }
+
+  &__it-info-content {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  &__it-info-text {
+    flex: 1;
+  }
+
+  &__it-info-paragraph {
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.8;
+    margin: 0 0 1.5rem 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__it-info-images {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__it-info-image {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &__it-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__it-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    color: #ffffff;
+    padding: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  // Twitter Feed Section
+  &__twitter {
+    margin-bottom: 3rem;
+  }
+
+  &__twitter-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 1.5rem 0;
+  }
+
+  &__twitter-feed {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__twitter-item {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__twitter-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #4a90e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  &__twitter-content {
+    flex: 1;
+  }
+
+  &__twitter-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  &__twitter-name {
+    font-weight: 600;
+    color: #333333;
+  }
+
+  &__twitter-handle {
+    color: #999999;
+    font-size: 0.9rem;
+  }
+
+  &__twitter-time {
+    color: #999999;
+    font-size: 0.9rem;
+    margin-left: auto;
+  }
+
+  &__twitter-text {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  // Weather JSON Section
+  &__weather-json {
+    margin-bottom: 2rem;
+  }
+
+  &__weather-json-container {
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+
+  &__weather-json-code {
+    color: #d4d4d4;
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .mainpage {
+    &__hero-content {
+      flex-direction: column;
+    }
+
+    &__hero-image {
+      min-height: 200px;
+    }
+
+    &__carousel-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+
+      &--prev {
+        left: 0.5rem;
+      }
+
+      &--next {
+        right: 0.5rem;
+      }
+    }
+
+    &__services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__it-info-content {
+      flex-direction: column;
+    }
+
+    &__it-info-images {
+      flex-direction: row;
+    }
+
+    &__it-img {
+      height: 200px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .mainpage {
+    &__services {
+      grid-template-columns: 1fr;
+    }
+
+    &__it-info-images {
+      flex-direction: column;
+    }
+
+    &__it-img {
+      height: 180px;
+    }
+  }
+}
+
